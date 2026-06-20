@@ -26,13 +26,28 @@ const punchlineEl = document.getElementById("punchline");
 
 async function fetchJoke() {
   // Show a loading message while we wait for the data
-  setupEl.textContent = "Loading...";
-  punchlineEl.textContent = "";
+   setupEl.textContent = "Loading...";
+   punchlineEl.textContent = "";
 
   // ✍️ Solve it here ✍️
+  try{
+      const response = await fetch(JOKE_URL);
+      const data = await response.json();
+
+      displayJoke(data);
+
+  } catch (error){
+      console.log(error);
+      setupEl.textContent = "Couldn't load a joke";   
+   
+  }
+}
+
+
+
 
    
-}
+
 
 
 /* ------------------------------------------------------------
@@ -45,9 +60,11 @@ async function fetchJoke() {
    ------------------------------------------------------------ */
 
 function displayJoke(joke) {
-  // ✍️ Solve it here ✍️
 
-   
+  // ✍️ Solve it here ✍️
+   setupEl.textContent = joke.setup;
+   punchlineEl.textContent = joke.punchline;
+
 }
 
 
@@ -57,7 +74,7 @@ function displayJoke(joke) {
 
 // ✍️ Solve it here ✍️
 
-
+const newJokeButton = document.getElementById("new-joke");
 
 
 /* ------------------------------------------------------------
@@ -65,5 +82,6 @@ function displayJoke(joke) {
    ------------------------------------------------------------ */
 
 // ✍️ Solve it here ✍️
+newJokeButton.addEventListener("click", fetchJoke);
 
-
+fetchJoke()
